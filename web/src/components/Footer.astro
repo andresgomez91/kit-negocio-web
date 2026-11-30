@@ -32,14 +32,14 @@ const seguimiento = Boolean(c.buscadores.ga4 || c.buscadores.gtm || c.buscadores
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <div>
+    {(n.telefono || n.email || n.zona) && <div>
       <p class="pie-titulo">Contacto</p>
       <ul>
         {n.telefono && <li><a href={`tel:${n.telefono.replace(/\s/g, '')}`}>{n.telefono}</a></li>}
         {n.email && <li><a href={`mailto:${n.email}`}>{n.email}</a></li>}
         {n.zona && <li>{n.zona}</li>}
       </ul>
-    </div>
+    </div>}
     <div>
       <p class="pie-titulo">Legal</p>
       <ul>

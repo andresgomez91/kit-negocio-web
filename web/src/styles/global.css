@@ -1,20 +1,47 @@
-:root { --principal: #2f842b; --oscuro: #1b3a1a; --suave: #f0f7ec; --texto: #222; }
+:root {
+  --principal: var(--tema-principal, #2f842b);
+  --oscuro: var(--tema-oscuro, #1b3a1a);
+  --suave: var(--tema-suave, #f0f7ec);
+  --texto: #222;
+  --fondo: #fff;
+  --superficie: #fff;
+  --fondo-boton: var(--principal);
+  --texto-boton: #fff;
+  --fondo-pie: var(--oscuro);
+  --texto-pie: #fff;
+}
+[data-marca="bitnova"] {
+  --principal: #0b1220;
+  --oscuro: #0b1220;
+  --texto: #0b1220;
+  --fondo: #ffe566;
+  --suave: #fff09e;
+  --superficie: #fff5ba;
+  --fondo-boton: #ffd43b;
+  --texto-boton: var(--oscuro);
+  --fondo-pie: #ffd43b;
+  --texto-pie: var(--oscuro);
+}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); overflow-wrap: anywhere; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--texto); overflow-wrap: anywhere; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--principal); }
 .contenedor { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
 section { padding: 3rem 0; }
 h1, h2, h3 { color: var(--oscuro); line-height: 1.2; }
 h2 { font-size: 1.7rem; margin-top: 0; }
-.boton { display: inline-block; background: var(--principal); color: #fff; padding: .75rem 1.25rem; border: 2px solid var(--principal); border-radius: .5rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.boton { display: inline-block; background: var(--fondo-boton); color: var(--texto-boton); padding: .75rem 1.25rem; border: 2px solid var(--principal); border-radius: .5rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .boton.secundario { background: transparent; color: var(--principal); }
 .aviso-ejemplo { background: #fff3cd; color: #5c4400; text-align: center; padding: .4rem 1rem; font-size: .9rem; }
 header .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: .75rem; padding-bottom: .75rem; }
 header { border-bottom: 1px solid #e5e5e5; }
 .marca { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--oscuro); }
-header nav a { margin-right: 1rem; text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+header nav a { display: inline-flex; align-items: center; min-height: 3rem; text-decoration: none; }
+.salto-contenido { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .5rem 1rem; background: var(--superficie); color: var(--oscuro); }
+.salto-contenido:not(:focus) { clip-path: inset(50%); }
 .portada { background: var(--suave); }
 .portada .contenedor { display: grid; gap: 2rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
 .portada .contenedor > * { min-width: 0; }
@@ -34,8 +61,10 @@ label { display: grid; gap: .25rem; font-weight: 600; }
 input:not([type=checkbox]), textarea { width: 100%; max-width: 100%; min-width: 0; font: inherit; padding: .6rem; border: 1px solid #888; border-radius: .4rem; }
 .check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
 .oculto { position: absolute; left: -9999px; }
-footer { background: var(--oscuro); color: #fff; padding: 2rem 0; font-size: .95rem; }
-footer a { color: #fff; }
+footer { background: var(--fondo-pie); color: var(--texto-pie); padding: 2rem 0; font-size: .95rem; }
+footer a { color: var(--texto-pie); }
+[data-marca="bitnova"] :focus-visible { outline-color: var(--oscuro); outline-offset: 3px; }
+[data-marca="bitnova"] :is(input:not([type=checkbox]), textarea, select) { background: var(--superficie); color: var(--texto); }
 .texto-legal { max-width: 44rem; padding: 2.5rem 1.25rem; margin: 0 auto; }
 :focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
 .entradas { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }

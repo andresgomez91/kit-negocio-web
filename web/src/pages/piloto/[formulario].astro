@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { formulario: 'asesoramiento' } }] : [];
+}
+---
+<BaseLayout titulo="Piloto de asesoramiento | BITNOVA" noindex>
+  <section class="contenedor">
+    <h1>Piloto de asesoramiento</h1>
+    <p>Usa datos ficticios. Al revisar la consulta verás un resumen en esta página.</p>
+    <noscript><p>Activa JavaScript para probar el formulario.</p></noscript>
+
+    <form id="formulario-piloto" method="post" autocomplete="off">
+      <label>¿Qué ayuda quieres?
+        <select name="modalidad" required>
+          <option value="">Elige una opción</option>
+          <option value="comparar">Comparar dos configuraciones</option>
+          <option value="revisar">Revisar mi carrito</option>
+        </select>
+      </label>
+      <label>Presupuesto máximo (€)
+        <input name="presupuesto" type="number" min="0.01" step="0.01" required />
+      </label>
+      <label>Uso principal, juegos o programas
+        <textarea name="uso" rows="2" maxlength="500" required></textarea>
+      </label>
+      <label>¿Qué debe incluir el presupuesto?
+        <input name="alcance" placeholder="Por ejemplo, torre y monitor" maxlength="200" required />
+      </label>
+      <label hidden id="campo-carrito">Enlace del carrito o modelos exactos
+        <textarea name="carrito" rows="3" maxlength="2000" disabled></textarea>
+      </label>
+      <label>Piezas que quieres conservar o monitor (opcional)
+        <textarea name="piezas" rows="2" maxlength="500"></textarea>
+      </label>
+      <button class="boton" type="submit" disabled>Revisar consulta</button>
+      <div id="resultado-piloto" role="status" aria-atomic="true"></div>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#formulario-piloto')!;
+  const modalidad = form.querySelector<HTMLSelectElement>('[name=modalidad]')!;
+  const campoCarrito = form.querySelector<HTMLLabelElement>('#campo-carrito')!;
+  const carrito = form.querySelector<HTMLTextAreaElement>('[name=carrito]')!;
+  const resultado = form.querySelector<HTMLDivElement>('#resultado-piloto')!;
+  const obligatorios = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+    '[name=uso], [name=alcance], [name=carrito]',
+  );
+
+  function actualizarModalidad() {
+    const revisar = modalidad.value === 'revisar';
+    campoCarrito.hidden = !revisar;
+    carrito.disabled = !revisar;
+    carrito.required = revisar;
+  }
+
+  form.addEventListener('input', (event) => {
+    if (event.target === modalidad) actualizarModalidad();
+    resultado.textContent = '';
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    for (const campo of obligatorios) {
+      if (campo.required && !campo.value.trim()) {
+        campo.setCustomValidity('Introduce un valor para continuar.');
+        campo.reportValidity();
+        campo.setCustomValidity('');
+        return;
+      }
+    }
+
+    const datos = new FormData(form);
+    const presupuesto = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+    const resumen = [
+      'Consulta de prueba preparada en este navegador.',
+      modalidad.selectedOptions[0].text,
+      `Presupuesto máximo: ${presupuesto.format(Number(datos.get('presupuesto')))}`,
+      `Uso: ${datos.get('uso')}`,
+      `Incluye: ${datos.get('alcance')}`,
+    ];
+    if (datos.has('carrito')) resumen.push(`Carrito: ${datos.get('carrito')}`);
+    const piezas = String(datos.get('piezas')).trim();
+    if (piezas) resumen.push(`Piezas o monitor: ${piezas}`);
+    resultado.textContent = resumen.join('\n');
+  });
+
+  actualizarModalidad();
+  form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
+</script>
+
+<style>
+  select { width: 100%; font: inherit; padding: .6rem; border: 1px solid #888; border-radius: .4rem; }
+  [hidden] { display: none; }
+  #resultado-piloto { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
