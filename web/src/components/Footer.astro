@@ -2,6 +2,10 @@
 import { getContenido, catalogoVisible, hayVenta, redesSociales, paginasMenu } from '../lib/contenido';
 const c = await getContenido();
 const n = c.negocio;
+const numeroWhatsapp = (n.whatsapp ?? '').replace(/[\s()+-]/g, '');
+const enlaceWhatsapp = /^[1-9]\d{7,14}$/.test(numeroWhatsapp)
+  ? `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent('Hola, BITNOVA. Quería hacer una consulta sobre un producto o pedido.')}`
+  : null;
 const redes = redesSociales(n);
 const menuPaginas = paginasMenu(c);
 const seguimiento = Boolean(c.buscadores.ga4 || c.buscadores.gtm || c.buscadores.metaPixel);
@@ -32,11 +36,12 @@ const seguimiento = Boolean(c.buscadores.ga4 || c.buscadores.gtm || c.buscadores
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </nav>
-    {(n.telefono || n.email || n.zona) && <div>
+    {(n.telefono || n.email || n.zona || enlaceWhatsapp) && <div>
       <p class="pie-titulo">Contacto</p>
       <ul>
         {n.telefono && <li><a href={`tel:${n.telefono.replace(/\s/g, '')}`}>{n.telefono}</a></li>}
         {n.email && <li><a href={`mailto:${n.email}`}>{n.email}</a></li>}
+        {enlaceWhatsapp && <li><a href={enlaceWhatsapp}>Consultas y pedidos por WhatsApp</a></li>}
         {n.zona && <li>{n.zona}</li>}
       </ul>
     </div>}
