@@ -11,7 +11,7 @@ const imgCandidata = [c.buscadores.imagenCompartir, c.portada.imagen]
   .find((i) => Boolean(i) && !/\.svg(\?|$)/i.test(i));
 const imagenNegocio = imgCandidata ? abs(imgCandidata) : '';
 const tiposValidos = new Set([
-  'LocalBusiness', 'ProfessionalService', 'Store',
+  'Organization', 'LocalBusiness', 'ProfessionalService', 'Store',
   'HealthAndBeautyBusiness', 'HomeAndConstructionBusiness', 'FoodEstablishment',
 ]);
 const tipoNegocio = tiposValidos.has(n.tipoNegocio) ? n.tipoNegocio : 'LocalBusiness';

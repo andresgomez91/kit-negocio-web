@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
+import ComponentesBitnova from '../components/ComponentesBitnova.astro';
 import About from '../components/About.astro';
 import Resenas from '../components/Resenas.astro';
 import LatestPosts from '../components/LatestPosts.astro';
@@ -18,9 +19,10 @@ import DatosEstructurados from '../components/DatosEstructurados.astro';
   <DatosEstructurados slot="head" />
   <Hero />
   <Services />
+  <About />
+  <ComponentesBitnova />
   <Secciones lugar="despues-servicios" />
   <UltimosProductos />
-  <About />
   <Resenas />
   <Secciones lugar="despues-sobre" />
   <LatestPosts />
@@ -30,4 +32,5 @@ import DatosEstructurados from '../components/DatosEstructurados.astro';
   <Reservas />
   <ConsultaWhatsapp />
   <Contact />
+  {import.meta.env.DEV && <p class="contenedor"><a href="/piloto/asesoramiento/">Probar el formulario del piloto</a></p>}
 </BaseLayout>

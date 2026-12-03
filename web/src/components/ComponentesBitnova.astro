@@ -1,0 +1,35 @@
+---
+import { getContenido } from '../lib/contenido';
+
+const { negocio } = await getContenido();
+const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
+const componentes = [
+  { nombre: 'Tarjeta gráfica', archivo: 'grafica', alt: 'Tarjeta gráfica azul marino con tres ventiladores.' },
+  { nombre: 'Procesador', archivo: 'procesador', alt: 'Procesador cuadrado con cubierta metálica.' },
+  { nombre: 'Memoria RAM', archivo: 'memoria', alt: 'Módulo de memoria RAM azul marino con contactos dorados.' },
+  { nombre: 'Monitor', archivo: 'monitor', alt: 'Monitor de sobremesa con marco fino y pantalla azul.' },
+  { nombre: 'Teclado', archivo: 'teclado', alt: 'Teclado mecánico compacto de color azul marino.' },
+  { nombre: 'Ratón', archivo: 'raton', alt: 'Ratón ergonómico de sobremesa con acabado mate azul marino.' },
+];
+---
+{esBitnova && (
+  <section class="alt" aria-labelledby="titulo-componentes">
+    <div class="contenedor">
+      <h2 id="titulo-componentes">Componentes, monitores y periféricos</h2>
+      <div class="tarjetas">
+        {componentes.map(({ nombre, archivo, alt }) => (
+          <figure class="componente">
+            <img src={`/componentes/${archivo}.webp`} alt={alt} width="640" height="480" loading="lazy" decoding="async" />
+            <figcaption>{nombre}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .componente { margin: 0; overflow: hidden; border-radius: .75rem; background: var(--superficie); }
+  .componente img { width: 100%; }
+  .componente figcaption { padding: .8rem 1rem; color: var(--oscuro); font-weight: 700; }
+</style>

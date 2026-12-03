@@ -1,6 +1,6 @@
 // Única puerta de entrada al contenido de la web.
-// Si hay un proyecto de Sanity configurado (SANITY_PROJECT_ID), lee de ahí al compilar;
-// si no, usa el archivo local src/data/negocio.json (datos de ejemplo).
+// Usa Sanity cuando está configurado. BITNOVA_CONTENIDO_LOCAL permite previsualizar
+// el contenido de src/data/negocio.json con el Studio conectado por separado.
 import { createClient } from '@sanity/client';
 import datos from '../data/negocio.json';
 import { optimizada } from './imagenes';
@@ -60,7 +60,7 @@ const RUTAS_RESERVADAS = new Set(['blog', 'catalogo', 'condiciones', 'aviso-lega
 export const temas: Record<string, { principal: string; oscuro: string; suave: string }> = {
   verde: { principal: '#2f842b', oscuro: '#1b3a1a', suave: '#f0f7ec' },
   azul: { principal: '#1f6fb2', oscuro: '#12304d', suave: '#eaf3fb' },
-  terracota: { principal: '#b5532f', oscuro: '#4a2214', suave: '#fbf0ea' },
+  terracota: { principal: '#aa4b2b', oscuro: '#4a2214', suave: '#fbf0ea' },
 };
 
 export const estilos = ['clasico', 'moderno', 'editorial'];
@@ -244,7 +244,7 @@ async function desdeSanity(): Promise<Contenido> {
     ...datos,
     esEjemplo: false,
     negocio: { ...datos.negocio, ...r.negocio },
-    portada: { ...datos.portada, ...r.portada, imagen: r.portada?.imagen ? optimizada(r.portada.imagen, 'w=1000&auto=format') : datos.portada.imagen, alt: r.portada?.alt ?? '' },
+    portada: { ...datos.portada, ...r.portada, imagen: r.portada?.imagen ? optimizada(r.portada.imagen, 'w=1000&auto=format') : datos.portada.imagen, alt: r.portada?.imagen ? r.portada.alt ?? '' : datos.portada.alt },
     servicios: r.servicios,
     sobre: { ...datos.sobre, ...r.sobre, puntos: r.sobre?.puntos ?? [] },
     resenas: normalizarResenas(r.resenas),
@@ -286,7 +286,7 @@ function desdeArchivo(): Contenido {
 }
 
 export async function getContenido(): Promise<Contenido> {
-  return projectId ? desdeSanity() : desdeArchivo();
+  return projectId && import.meta.env.BITNOVA_CONTENIDO_LOCAL !== 'true' ? desdeSanity() : desdeArchivo();
 }
 
 // Entradas del blog, de la más reciente a la más antigua.
