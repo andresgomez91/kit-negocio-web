@@ -4,12 +4,30 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 const d = JSON.parse(readFileSync(new URL('../web/src/data/negocio.json', import.meta.url)));
+const ordenadores = {
+  _id: 'ordenadoresBitnova',
+  _type: 'ordenadoresBitnova',
+  grupos: d.ordenadores.map(({ id, nombre, equipos }) => ({
+    _type: 'grupoOrdenadoresBitnova', _key: id, id, nombre,
+    equipos: equipos.map(({ imagen, ...equipo }) => ({
+      _type: 'equipoBitnova', _key: imagen.split('/').at(-1).replace(/\.webp$/, ''),
+      imagenLocal: imagen, ...equipo,
+    })),
+  })),
+};
+
+if (process.argv.includes('--solo-ordenadores')) {
+  console.log(JSON.stringify(ordenadores));
+  process.exit(0);
+}
+
 const docs = [];
 const unico = (tipo, campos) => docs.push({ _id: tipo, _type: tipo, ...campos });
 
 unico('negocio', d.negocio);
 const { imagen, ...portada } = d.portada; // la imagen de ejemplo es un SVG local: se sube desde el panel
 unico('portada', portada);
+docs.push(ordenadores);
 unico('sobre', d.sobre);
 if (d.resenas) {
   const { perfiles = [], lista = [], ...restoResenas } = d.resenas;

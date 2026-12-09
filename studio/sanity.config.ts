@@ -11,6 +11,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET ?? 'production';
 const apartados: Record<string, string> = {
   negocio: 'Datos del negocio',
   portada: 'Portada',
+  ordenadoresBitnova: 'Ordenadores BITNOVA',
   sobre: 'Quiénes somos',
   resenas: 'Reseñas y perfiles verificados',
   contacto: 'Contacto',
@@ -173,6 +174,7 @@ export default defineConfig({
                   .items([
                     itemUnico(S, 'negocio'),
                     itemUnico(S, 'portada'),
+                    itemUnico(S, 'ordenadoresBitnova'),
                     itemUnico(S, 'sobre'),
                     itemUnico(S, 'resenas'),
                     S.divider(),

@@ -71,6 +71,13 @@ const dataset = import.meta.env.SANITY_DATASET ?? 'production';
 const consulta = `{
   "negocio": *[_id == "negocio"][0]{nombre, descripcion, tipoNegocio, telefono, email, whatsapp, zona, horario, tema, estilo, instagram, youtube, tiktok, facebook, otraRedNombre, otraRed},
   "portada": *[_id == "portada"][0]{titular, presentacion, textoBoton, "imagen": imagen.asset->url, "alt": imagen.alt},
+  "ordenadores": *[_id == "ordenadoresBitnova"][0].grupos[defined(id) && defined(nombre) && count(equipos) > 0]{
+    id, nombre, equipos[defined(nivel)]{
+      nivel, descripcion, procesador, grafica, memoria, ssd,
+      "imagen": coalesce(imagen.asset->url, imagenLocal, ""),
+      "alt": coalesce(imagen.alt, alt, "")
+    }
+  },
   "servicios": *[_type == "servicio"] | order(orden asc){orden, nombre, descripcion, precio},
   "sobre": *[_id == "sobre"][0]{mostrar, titulo, texto, puntos},
   "resenas": *[_id == "resenas"][0]{
@@ -245,6 +252,7 @@ async function desdeSanity(): Promise<Contenido> {
     esEjemplo: false,
     negocio: { ...datos.negocio, ...r.negocio },
     portada: { ...datos.portada, ...r.portada, imagen: r.portada?.imagen ? optimizada(r.portada.imagen, 'w=1000&auto=format') : datos.portada.imagen, alt: r.portada?.imagen ? r.portada.alt ?? '' : datos.portada.alt },
+    ordenadores: r.ordenadores ?? datos.ordenadores,
     servicios: r.servicios,
     sobre: { ...datos.sobre, ...r.sobre, puntos: r.sobre?.puntos ?? [] },
     resenas: normalizarResenas(r.resenas),

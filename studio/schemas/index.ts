@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 
-export const singletons = ['negocio', 'portada', 'sobre', 'resenas', 'contacto', 'buscadores', 'legal', 'blogAjustes', 'newsletter', 'consultaWhatsapp', 'reservas', 'catalogoAjustes', 'enlaces'];
+export const singletons = ['negocio', 'portada', 'ordenadoresBitnova', 'sobre', 'resenas', 'contacto', 'buscadores', 'legal', 'blogAjustes', 'newsletter', 'consultaWhatsapp', 'reservas', 'catalogoAjustes', 'enlaces'];
 
 const RUTAS_RESERVADAS = new Set(['blog', 'catalogo', 'condiciones', 'aviso-legal', 'privacidad', 'gracias', 'newsletter-gracias', 'newsletter-error', 'enlaces', '404']);
 
@@ -140,6 +140,43 @@ const portada = defineType({
     defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
   ],
   preview: { prepare: () => ({ title: 'Portada' }) },
+});
+
+const equipoBitnova = defineType({
+  name: 'equipoBitnova', title: 'Ejemplo de ordenador', type: 'object',
+  fields: [
+    texto('nivel', 'Nivel', { validation: (r) => r.required() }),
+    parrafo('descripcion', 'Uso orientativo', { validation: (r) => r.required() }),
+    texto('procesador', 'Procesador', { validation: (r) => r.required() }),
+    texto('grafica', 'Gráfica', { validation: (r) => r.required() }),
+    texto('memoria', 'Memoria', { validation: (r) => r.required() }),
+    texto('ssd', 'SSD', { validation: (r) => r.required() }),
+    defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
+    texto('imagenLocal', 'Imagen incluida con la web', { hidden: true }),
+    texto('alt', 'Descripción de la imagen incluida con la web', { hidden: true }),
+  ],
+  preview: { select: { title: 'nivel', subtitle: 'descripcion', media: 'imagen' } },
+});
+
+const grupoOrdenadoresBitnova = defineType({
+  name: 'grupoOrdenadoresBitnova', title: 'Tipo de ordenador', type: 'object',
+  fields: [
+    texto('nombre', 'Nombre', { validation: (r) => r.required() }),
+    texto('id', 'Identificador del enlace', {
+      description: 'Usa letras minúsculas, números y guiones. Ejemplo: estudio-trabajo.',
+      validation: (r) => r.required().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    }),
+    defineField({ name: 'equipos', title: 'Equipos', type: 'array', of: [{ type: 'equipoBitnova' }], validation: (r) => r.required().min(1) }),
+  ],
+  preview: { select: { title: 'nombre' } },
+});
+
+const ordenadoresBitnova = defineType({
+  name: 'ordenadoresBitnova', title: 'Ordenadores BITNOVA', type: 'document',
+  fields: [
+    defineField({ name: 'grupos', title: 'Tipos de ordenador', type: 'array', of: [{ type: 'grupoOrdenadoresBitnova' }] }),
+  ],
+  preview: { prepare: () => ({ title: 'Ordenadores BITNOVA' }) },
 });
 
 const sobre = defineType({
@@ -730,4 +767,4 @@ const enlaces = defineType({
   preview: { prepare: () => ({ title: 'Página /enlaces (Link in bio)' }) },
 });
 
-export const schemaTypes = [negocio, portada, sobre, resenas, contacto, buscadores, legal, blogAjustes, newsletter, consultaWhatsapp, reservas, catalogoAjustes, servicio, pregunta, entrada, categoria, producto, seccion, pagina, enlaces, bloqueImagen, bloqueGaleria, bloqueHtml];
+export const schemaTypes = [negocio, portada, ordenadoresBitnova, grupoOrdenadoresBitnova, equipoBitnova, sobre, resenas, contacto, buscadores, legal, blogAjustes, newsletter, consultaWhatsapp, reservas, catalogoAjustes, servicio, pregunta, entrada, categoria, producto, seccion, pagina, enlaces, bloqueImagen, bloqueGaleria, bloqueHtml];

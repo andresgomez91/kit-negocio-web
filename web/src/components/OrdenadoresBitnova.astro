@@ -1,0 +1,56 @@
+---
+import { getContenido, optimizada } from '../lib/contenido';
+
+const { negocio, ordenadores: usos } = await getContenido();
+const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
+---
+
+{esBitnova && usos.length > 0 && (
+  <section id="ordenadores" aria-labelledby="titulo-ordenadores">
+    <div class="contenedor">
+      <h2 id="titulo-ordenadores">Ejemplos de ordenadores</h2>
+      <p>Compara tres configuraciones orientativas para cada uso. Las imágenes son ilustrativas y las piezas concretas se eligen según tu presupuesto y tus programas o juegos.</p>
+      <nav class="usos" aria-label="Tipos de ordenador">
+        {usos.map(({ id, nombre }) => <a href={`#pc-${id}`}>{nombre}</a>)}
+      </nav>
+
+      {usos.map(({ id, nombre, equipos }) => (
+        <div class="grupo" id={`pc-${id}`}>
+          <h3>{nombre}</h3>
+          <div class="tarjetas">
+            {equipos.map((equipo) => (
+              <article class="entrada equipo">
+                {equipo.imagen && <img src={optimizada(equipo.imagen, 'w=768&h=512&fit=crop&auto=format')} alt={equipo.alt} width="768" height="512" loading="lazy" decoding="async" />}
+                <div class="cuerpo">
+                  <h4>{equipo.nivel}</h4>
+                  <p>{equipo.descripcion}</p>
+                  <dl>
+                    <dt>Procesador</dt><dd>{equipo.procesador}</dd>
+                    <dt>Gráfica</dt><dd>{equipo.grafica}</dd>
+                    <dt>Memoria</dt><dd>{equipo.memoria}</dd>
+                    <dt>SSD</dt><dd>{equipo.ssd}</dd>
+                  </dl>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .usos { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .usos a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  .grupo { margin-top: 2rem; scroll-margin-top: 1.5rem; }
+  .grupo + .grupo { margin-top: 3rem; }
+  .equipo { display: flex; flex-direction: column; background: var(--superficie); }
+  .equipo img { width: 100%; aspect-ratio: 3 / 2; }
+  .equipo .cuerpo { flex: 1; display: flex; flex-direction: column; }
+  .equipo h4 { margin: 0; font-size: 1.2rem; color: var(--oscuro); }
+  .equipo p { margin: .4rem 0 1rem; }
+  .equipo dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: auto 0 0; }
+  .equipo dt { font-weight: 600; }
+  .equipo dd { margin: 0; }
+</style>

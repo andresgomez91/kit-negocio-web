@@ -26,6 +26,116 @@
     "imagen": "/portada-bitnova.webp",
     "alt": "Torre de PC azul marino junto a una tarjeta gráfica y dos módulos de memoria sobre fondo amarillo."
   },
+  "ordenadores": [
+    {
+      "id": "estudio-trabajo",
+      "nombre": "Estudio y trabajo",
+      "equipos": [
+        {
+          "nivel": "Económico",
+          "descripcion": "Para documentos, navegación, clases en línea y videollamadas.",
+          "procesador": "4 núcleos",
+          "grafica": "Integrada",
+          "memoria": "16 GB",
+          "ssd": "500 GB",
+          "imagen": "/ordenadores/estudio-economico.webp",
+          "alt": "Torre compacta azul marino con frontal perforado."
+        },
+        {
+          "nivel": "Intermedio",
+          "descripcion": "Para usar una videollamada, varias pestañas y hojas de cálculo a la vez.",
+          "procesador": "6 núcleos",
+          "grafica": "Integrada",
+          "memoria": "16 GB",
+          "ssd": "1 TB",
+          "imagen": "/ordenadores/estudio-intermedio.webp",
+          "alt": "Torre gris compacta con un frontal oscuro ventilado."
+        },
+        {
+          "nivel": "Muy avanzado",
+          "descripcion": "Para programar, manejar hojas de cálculo grandes y trabajar con varias aplicaciones abiertas.",
+          "procesador": "8 núcleos",
+          "grafica": "Integrada",
+          "memoria": "32 GB",
+          "ssd": "2 TB",
+          "imagen": "/ordenadores/estudio-avanzado.webp",
+          "alt": "Torre azul marino con un detalle frontal metálico."
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "nombre": "Gaming",
+      "equipos": [
+        {
+          "nivel": "Económico",
+          "descripcion": "Para iniciarse en juegos a 1080p y ajustar la calidad gráfica según el título.",
+          "procesador": "6 núcleos",
+          "grafica": "Dedicada · 8 GB",
+          "memoria": "16 GB",
+          "ssd": "1 TB",
+          "imagen": "/ordenadores/gaming-economico.webp",
+          "alt": "Torre negra con frontal de malla y luz blanca en los ventiladores."
+        },
+        {
+          "nivel": "Intermedio",
+          "descripcion": "Para jugar a 1440p y tener aplicaciones como el chat de voz abiertas.",
+          "procesador": "6 núcleos",
+          "grafica": "Dedicada · 12 GB",
+          "memoria": "32 GB",
+          "ssd": "1 TB",
+          "imagen": "/ordenadores/gaming-intermedio.webp",
+          "alt": "Torre grafito con lateral de cristal y ventiladores iluminados en cian."
+        },
+        {
+          "nivel": "Muy avanzado",
+          "descripcion": "Para juegos exigentes con un monitor 4K. Los ajustes dependen de cada juego.",
+          "procesador": "8 núcleos",
+          "grafica": "Dedicada · 16 GB",
+          "memoria": "32 GB",
+          "ssd": "2 TB",
+          "imagen": "/ordenadores/gaming-avanzado.webp",
+          "alt": "Torre gaming amplia con panel de cristal y una gráfica de gran tamaño."
+        }
+      ]
+    },
+    {
+      "id": "edicion",
+      "nombre": "Edición y creación",
+      "equipos": [
+        {
+          "nivel": "Económico",
+          "descripcion": "Para retocar fotos y editar vídeos cortos a 1080p.",
+          "procesador": "6 núcleos",
+          "grafica": "Dedicada · 8 GB",
+          "memoria": "16 GB",
+          "ssd": "1 TB",
+          "imagen": "/ordenadores/edicion-economico.webp",
+          "alt": "Torre compacta de color carbón con el frontal ventilado."
+        },
+        {
+          "nivel": "Intermedio",
+          "descripcion": "Para editar vídeo 4K, con copias de menor resolución si el proyecto lo requiere.",
+          "procesador": "8 núcleos",
+          "grafica": "Dedicada · 12 GB",
+          "memoria": "32 GB",
+          "ssd": "2 TB",
+          "imagen": "/ordenadores/edicion-intermedio.webp",
+          "alt": "Torre gris oscuro con rejillas frontales y un indicador blanco discreto."
+        },
+        {
+          "nivel": "Muy avanzado",
+          "descripcion": "Para proyectos de vídeo con varias pistas y efectos, y para renderizado 3D.",
+          "procesador": "12 núcleos",
+          "grafica": "Dedicada · 16 GB",
+          "memoria": "64 GB",
+          "ssd": "2 TB + 2 TB",
+          "imagen": "/ordenadores/edicion-avanzado.webp",
+          "alt": "Estación de trabajo alta de color grafito con frontal ventilado."
+        }
+      ]
+    }
+  ],
   "servicios": [
     {
       "orden": 1,

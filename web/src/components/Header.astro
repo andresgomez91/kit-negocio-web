@@ -8,6 +8,7 @@ const menuPaginas = paginasMenu(c);
     <a class="marca" href="/">{c.negocio.nombre}</a>
     <nav aria-label="Principal">
       {c.servicios.length > 0 && <a href="/#servicios">Servicios</a>}
+      {c.negocio.nombre.trim().toLowerCase() === 'bitnova' && c.ordenadores.length > 0 && <a href="/#ordenadores">Ordenadores</a>}
       {catalogoVisible(c) && <a href="/catalogo">{c.catalogo.titulo}</a>}
       {c.sobre.mostrar && <a href="/#sobre">Quiénes somos</a>}
       {menuPaginas.map((p) => <a href={`/${p.slug}`}>{p.textoMenu || p.titulo}</a>)}
