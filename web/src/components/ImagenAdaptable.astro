@@ -1,0 +1,48 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  anchos: number[];
+  avifLocal?: boolean;
+  prioritaria?: boolean;
+}
+
+const { src, alt, width, height, sizes, anchos, avifLocal = false, prioritaria = false } = Astro.props;
+const esSanity = src.startsWith('https://cdn.sanity.io/');
+
+function imagenSanity(ancho: number) {
+  const url = new URL(src);
+  url.searchParams.set('w', String(ancho));
+  url.searchParams.set('h', String(Math.round(ancho * height / width)));
+  url.searchParams.set('fit', 'crop');
+  url.searchParams.set('auto', 'format');
+  return url.href;
+}
+
+const srcsetSanity = esSanity ? anchos.map((ancho) => `${imagenSanity(ancho)} ${ancho}w`).join(', ') : undefined;
+const srcsetAvif = avifLocal
+  ? anchos.map((ancho) => `${src.replace(/\.webp$/, `-${ancho}.avif`)} ${ancho}w`).join(', ')
+  : undefined;
+---
+
+<picture>
+  {srcsetAvif && <source type="image/avif" srcset={srcsetAvif} sizes={sizes} />}
+  <img
+    src={esSanity ? imagenSanity(width) : src}
+    srcset={srcsetSanity}
+    sizes={srcsetSanity ? sizes : undefined}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={prioritaria ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={prioritaria ? 'high' : undefined}
+  />
+</picture>
+
+<style>
+  picture { display: block; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { getContenido } from '../lib/contenido';
+import ImagenAdaptable from './ImagenAdaptable.astro';
 const c = await getContenido();
 const { portada } = c;
 ---
@@ -12,6 +13,17 @@ const { portada } = c;
         {portada.textoBoton && <a class="boton" href="#contacto">{portada.textoBoton}</a>}
       </div>
     </div>
-    {portada.imagen && <img src={portada.imagen} alt={portada.alt ?? ""} width="800" height="600" />}
+    {portada.imagen && (
+      <ImagenAdaptable
+        src={portada.imagen}
+        alt={portada.alt ?? ''}
+        width={960}
+        height={720}
+        sizes="(min-width: 64rem) 26.8rem, (min-width: 48rem) calc(45vw - 2.025rem), calc(100vw - 2.5rem)"
+        anchos={[384, 480, 720, 960]}
+        avifLocal={portada.imagen === '/portada-bitnova.webp'}
+        prioritaria
+      />
+    )}
   </div>
 </section>

@@ -1,5 +1,7 @@
 ---
-import { getContenido, optimizada } from '../lib/contenido';
+import { getContenido } from '../lib/contenido';
+import { tamanosTarjetas } from '../lib/imagenes';
+import ImagenAdaptable from './ImagenAdaptable.astro';
 
 const { negocio, ordenadores: usos } = await getContenido();
 const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
@@ -20,7 +22,17 @@ const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
           <div class="tarjetas">
             {equipos.map((equipo) => (
               <article class="entrada equipo">
-                {equipo.imagen && <img src={optimizada(equipo.imagen, 'w=768&h=512&fit=crop&auto=format')} alt={equipo.alt} width="768" height="512" loading="lazy" decoding="async" />}
+                {equipo.imagen && (
+                  <ImagenAdaptable
+                    src={equipo.imagen}
+                    alt={equipo.alt}
+                    width={768}
+                    height={512}
+                    sizes={tamanosTarjetas}
+                    anchos={[384, 640]}
+                    avifLocal={/^\/ordenadores\/(estudio|gaming|edicion)-(economico|intermedio|avanzado)\.webp$/.test(equipo.imagen)}
+                  />
+                )}
                 <div class="cuerpo">
                   <h4>{equipo.nivel}</h4>
                   <p>{equipo.descripcion}</p>
@@ -46,7 +58,7 @@ const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
   .grupo { margin-top: 2rem; scroll-margin-top: 1.5rem; }
   .grupo + .grupo { margin-top: 3rem; }
   .equipo { display: flex; flex-direction: column; background: var(--superficie); }
-  .equipo img { width: 100%; aspect-ratio: 3 / 2; }
+  .equipo :global(img) { width: 100%; aspect-ratio: 3 / 2; }
   .equipo .cuerpo { flex: 1; display: flex; flex-direction: column; }
   .equipo h4 { margin: 0; font-size: 1.2rem; color: var(--oscuro); }
   .equipo p { margin: .4rem 0 1rem; }

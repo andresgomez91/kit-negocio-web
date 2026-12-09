@@ -1,5 +1,7 @@
 ---
 import { getContenido } from '../lib/contenido';
+import { tamanosTarjetas } from '../lib/imagenes';
+import ImagenAdaptable from './ImagenAdaptable.astro';
 
 const { negocio } = await getContenido();
 const esBitnova = negocio.nombre.trim().toLowerCase() === 'bitnova';
@@ -19,7 +21,7 @@ const componentes = [
       <div class="tarjetas">
         {componentes.map(({ nombre, archivo, alt }) => (
           <figure class="componente">
-            <img src={`/componentes/${archivo}.webp`} alt={alt} width="640" height="480" loading="lazy" decoding="async" />
+            <ImagenAdaptable src={`/componentes/${archivo}.webp`} alt={alt} width={640} height={480} sizes={tamanosTarjetas} anchos={[384, 640]} avifLocal />
             <figcaption>{nombre}</figcaption>
           </figure>
         ))}
@@ -30,6 +32,6 @@ const componentes = [
 
 <style>
   .componente { margin: 0; overflow: hidden; border-radius: .75rem; background: var(--superficie); }
-  .componente img { width: 100%; }
+  .componente :global(img) { width: 100%; }
   .componente figcaption { padding: .8rem 1rem; color: var(--oscuro); font-weight: 700; }
 </style>
